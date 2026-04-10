@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if canImport(CybersourceFlexSDKObjC)
+import CybersourceFlexSDKObjC
+#endif
 
 class LongTermKey {
     static let sharedInstance = LongTermKey()

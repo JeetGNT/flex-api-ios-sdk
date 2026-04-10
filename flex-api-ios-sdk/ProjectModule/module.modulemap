@@ -12,7 +12,7 @@
 //#endif /* module_h */
 
 module CybersourceFlexSDKPrivate {
-    header "../Internal/RSA/RSAUtils.h"
-    header "../Shared/AesGcm/Classes/CybsAGCipheredData.h"
-    header "../Shared/AesGcm/Classes/CybsAesGcm.h"
+    header "../../Sources/CybersourceFlexSDKObjC/include/RSAUtils.h"
+    header "../../Sources/CybersourceFlexSDKObjC/include/CybsAGCipheredData.h"
+    header "../../Sources/CybersourceFlexSDKObjC/include/CybsAesGcm.h"
 }

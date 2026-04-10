@@ -1,0 +1,83 @@
+name: flex-api-ios-sdk
+options:
+  bundleIdPrefix: com.visa.com
+  deploymentTarget:
+    iOS: "13.0"
+  xcodeVersion: "16.3"
+  generateEmptyDirectories: false
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SUPPORTED_PLATFORMS: "iphonesimulator iphoneos"
+    TARGETED_DEVICE_FAMILY: "1,2"
+
+targets:
+  CybersourceFlexSDK:
+    type: framework
+    platform: iOS
+    productName: flex_api_ios_sdk
+    sources:
+      - path: flex-api-ios-sdk
+        excludes:
+          - "Info.plist"
+          - "Internal/RSA/**"
+          - "Shared/AesGcm/**"
+      - path: Sources/CybersourceFlexSDKObjC
+        excludes:
+          - "include/CybersourceFlexSDKObjC.h"
+        headerVisibility: public
+    settings:
+      base:
+        PRODUCT_NAME: flex_api_ios_sdk
+        PRODUCT_BUNDLE_IDENTIFIER: com.visa.com.flexiossdk
+        INFOPLIST_FILE: flex-api-ios-sdk/Info.plist
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        PRODUCT_MODULE_NAME: flex_api_ios_sdk
+        DEFINES_MODULE: YES
+        BUILD_LIBRARY_FOR_DISTRIBUTION: YES
+        MODULEMAP_FILE: "$(SRCROOT)/flex-api-ios-sdk/module.modulemap"
+        HEADER_SEARCH_PATHS:
+          - "$(inherited)"
+          - "$(SRCROOT)/Sources/CybersourceFlexSDKObjC/include"
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_ENABLE_EXPLICIT_MODULES: NO
+
+  CybersourceFlexSDKTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: flex-api-ios-sdkTests
+        excludes:
+          - "Info.plist"
+          - "ProjectModule/**"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.visa.com.CybersourceFlexSDKTests
+        INFOPLIST_FILE: flex-api-ios-sdkTests/Info.plist
+        ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: YES
+        HEADER_SEARCH_PATHS:
+          - "$(inherited)"
+          - "$(SRCROOT)/Sources/CybersourceFlexSDKObjC/include"
+          - "$(SRCROOT)/flex-api-ios-sdkTests/Shared/AesGcm/Categories"
+    dependencies:
+      - target: CybersourceFlexSDK
+
+schemes:
+  CybersourceFlexSDK:
+    build:
+      targets:
+        CybersourceFlexSDK: all
+    test:
+      targets:
+        - CybersourceFlexSDKTests
+  CybersourceFlexSDKTests:
+    build:
+      targets:
+        CybersourceFlexSDK: all
+        CybersourceFlexSDKTests: [test]
+    test:
+      targets:
+        - CybersourceFlexSDKTests

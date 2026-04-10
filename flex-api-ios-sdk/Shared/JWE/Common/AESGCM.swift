@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if canImport(CybersourceFlexSDKObjC)
+import CybersourceFlexSDKObjC
+#endif
 
 func aesGcmEncrypt(plaintext: Data, key: Data, iv: Data, tagLen: Int, aad: Data) throws -> (ciphertext: Data, tag: Data) {
     let cipheredRawData: CybsAGCipheredData?
